@@ -1,0 +1,140 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* AI Vision Engine — dark cosmic studio */
+    --background: 240 30% 5%;
+    --foreground: 250 40% 96%;
+
+    --card: 245 35% 9%;
+    --card-foreground: 250 40% 96%;
+
+    --popover: 245 35% 9%;
+    --popover-foreground: 250 40% 96%;
+
+    --primary: 270 90% 65%;
+    --primary-foreground: 250 40% 98%;
+    --primary-glow: 280 100% 75%;
+
+    --secondary: 220 85% 60%;
+    --secondary-foreground: 250 40% 98%;
+
+    --accent: 320 85% 65%;
+    --accent-foreground: 250 40% 98%;
+
+    --muted: 245 25% 15%;
+    --muted-foreground: 245 15% 65%;
+
+    --destructive: 0 84% 62%;
+    --destructive-foreground: 250 40% 98%;
+
+    --border: 250 30% 22%;
+    --input: 245 25% 15%;
+    --ring: 270 90% 65%;
+
+    --radius: 1rem;
+
+    /* Glass surfaces */
+    --glass: 250 30% 12% / 0.55;
+    --glass-border: 270 60% 70% / 0.18;
+    --glass-highlight: 280 100% 80% / 0.08;
+
+    /* Gradients */
+    --gradient-mesh: radial-gradient(at 18% 22%, hsl(270 90% 35% / 0.55) 0px, transparent 55%),
+                     radial-gradient(at 82% 18%, hsl(220 90% 45% / 0.45) 0px, transparent 55%),
+                     radial-gradient(at 78% 82%, hsl(320 80% 50% / 0.35) 0px, transparent 55%),
+                     radial-gradient(at 22% 78%, hsl(250 80% 30% / 0.45) 0px, transparent 55%);
+    --gradient-primary: linear-gradient(135deg, hsl(270 90% 65%), hsl(220 90% 65%));
+    --gradient-accent: linear-gradient(135deg, hsl(280 100% 70%), hsl(320 90% 65%));
+    --gradient-aurora: linear-gradient(135deg, hsl(270 90% 65%) 0%, hsl(220 85% 60%) 50%, hsl(320 85% 65%) 100%);
+
+    /* Shadows / glows */
+    --shadow-glow: 0 0 40px hsl(270 90% 65% / 0.35), 0 0 80px hsl(280 100% 70% / 0.15);
+    --shadow-soft: 0 10px 40px -10px hsl(270 90% 30% / 0.6);
+    --shadow-card: 0 20px 60px -20px hsl(245 60% 5% / 0.8);
+
+    --transition-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html, body, #root {
+    @apply min-h-screen;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    background-image: var(--gradient-mesh);
+    background-attachment: fixed;
+    background-size: 100% 100%;
+    overflow-x: hidden;
+  }
+}
+
+@layer components {
+  .glass {
+    background: hsl(var(--glass));
+    backdrop-filter: blur(22px) saturate(160%);
+    -webkit-backdrop-filter: blur(22px) saturate(160%);
+    border: 1px solid hsl(var(--glass-border));
+    box-shadow: var(--shadow-card), inset 0 1px 0 0 hsl(var(--glass-highlight));
+  }
+  .glass-strong {
+    background: hsl(250 30% 10% / 0.75);
+    backdrop-filter: blur(28px) saturate(180%);
+    -webkit-backdrop-filter: blur(28px) saturate(180%);
+    border: 1px solid hsl(var(--glass-border));
+    box-shadow: var(--shadow-card);
+  }
+  .text-gradient {
+    background: var(--gradient-aurora);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .glow {
+    box-shadow: var(--shadow-glow);
+  }
+  .hover-tilt {
+    transition: transform 0.4s var(--transition-smooth), box-shadow 0.4s var(--transition-smooth);
+  }
+  .hover-tilt:hover {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: var(--shadow-glow);
+  }
+  .shimmer {
+    position: relative;
+    overflow: hidden;
+  }
+  .shimmer::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 30%, hsl(var(--primary-glow) / 0.25) 50%, transparent 70%);
+    animation: shimmer-sweep 1.6s infinite;
+  }
+}
+
+@keyframes shimmer-sweep {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.float { animation: float-y 4s ease-in-out infinite; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: hsl(var(--background)); }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, hsl(var(--primary) / 0.6), hsl(var(--accent) / 0.6));
+  border-radius: 8px;
+}
